@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matin & Co. | 首爾質感選物店 - 品牌形象官網</title>
+    
+    <!-- Google Fonts for high-end look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            light: '#FDFBF7',
+                            DEFAULT: '#FAF6F0',
+                            dark: '#EFECE8',
+                        },
+                        milktea: {
+                            light: '#FAF3EB',
+                            DEFAULT: '#F4EBE1',
+                            dark: '#E8DCD0',
+                        },
+                        coffee: {
+                            light: '#8C7A6B',
+                            DEFAULT: '#4A3E3D',
+                            dark: '#332C2B',
+                        },
+                        goldAccent: '#C5A880'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar for brand consistency */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C7A6B;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A3E3D;
+        }
+        
+        /* Blur background support for non-safari browsers */
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-cream-light font-sans text-coffee-dark antialiased selection:bg-milktea-dark selection:text-coffee-dark">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream-light/90 backdrop-blur-md border-b border-milktea-dark transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-coffee hover:text-coffee-dark focus:outline-none" aria-label="打開選單">
+                    <i class="fa-solid fa-bars-staggered text-xl"></i>
+                </button>
+
+                <!-- Brand Logo (Cinzel Serif) -->
+                <a href="#" class="font-serif text-2xl sm:text-3xl font-medium tracking-widest text-coffee-dark hover:opacity-80 transition-opacity">
+                    Matin & Co.
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#concept" class="text-sm font-medium tracking-wider text-coffee-light hover:text-coffee-dark transition-colors duration-200">品牌理念</a>
+                    <a href="#lookbook" class="text-sm font-medium tracking-wider text-coffee-light hover:text-coffee-dark transition-colors duration-200">選物穿搭</a>
+                    <a href="#collection" class="text-sm font-medium tracking-wider text-coffee-light hover:text-coffee-dark transition-colors duration-200">全新系列</a>
+                    <a href="#space" class="text-sm font-medium tracking-wider text-coffee-light hover:text-coffee-dark transition-colors duration-200">實體空間</a>
+                    <a href="#reservation" class="text-sm font-medium tracking-wider text-coffee-light hover:text-coffee-dark transition-colors duration-200">預約試衣</a>
+                </nav>
+
+                <!-- Action Utilities (Wishlist, Try-On Cart, Call-To-Action Booking) -->
+                <div class="flex items-center space-x-4">
+                    <!-- Wishlist Trigger -->
+                    <button id="wishlist-btn" class="p-2 text-coffee-light hover:text-coffee-dark relative transition-colors duration-200" aria-label="願望清單">
+                        <i class="fa-regular fa-heart text-lg"></i>
+                        <span id="wishlist-badge" class="absolute top-1 right-1 w-2 h-2 bg-goldAccent rounded-full transform translate-x-1 -translate-y-1 hidden"></span>
+                    </button>
+
+                    <!-- Try-On Cart Trigger -->
+                    <button id="cart-btn" class="p-2 text-coffee-light hover:text-coffee-dark relative transition-colors duration-200" aria-label="預約試穿袋">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge-count" class="absolute -top-1 -right-1 bg-coffee-light text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-90 hidden">0</span>
+                    </button>
+
+                    <!-- Premium Appointment CTB Button -->
+                    <a href="#reservation" class="hidden lg:inline-flex items-center justify-center px-5 py-2.5 border border-coffee-light text-xs font-semibold tracking-widest uppercase hover:bg-coffee hover:text-cream-light hover:border-coffee transition-all duration-300 rounded-sm">
+                        線上預約
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-opacity duration-300 opacity-0 bg-coffee-dark/40" role="dialog" aria-modal="true">
+        <div class="absolute inset-y-0 left-0 max-w-xs w-full bg-cream-light shadow-2xl flex flex-col justify-between p-6 transform -translate-x-full transition-transform duration-300 ease-in-out">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-milktea-dark">
+                    <span class="font-serif text-xl text-coffee-dark tracking-wider">Matin & Co.</span>
+                    <button id="close-drawer-btn" class="p-2 text-coffee-light hover:text-coffee-dark" aria-label="關閉選單">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                <nav class="mt-8 space-y-6">
+                    <a href="#concept" class="mobile-nav-link block text-lg text-coffee-light hover:text-coffee-dark tracking-wide font-medium">品牌理念</a>
+                    <a href="#lookbook" class="mobile-nav-link block text-lg text-coffee-light hover:text-coffee-dark tracking-wide font-medium">選物穿搭</a>
+                    <a href="#collection" class="mobile-nav-link block text-lg text-coffee-light hover:text-coffee-dark tracking-wide font-medium">全新系列</a>
+                    <a href="#space" class="mobile-nav-link block text-lg text-coffee-light hover:text-coffee-dark tracking-wide font-medium">實體空間</a>
+                    <a href="#reservation" class="mobile-nav-link block text-lg text-coffee-light hover:text-coffee-dark tracking-wide font-medium">預約試衣</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-milktea-dark space-y-4">
+                <a href="#reservation" class="mobile-nav-link w-full inline-flex items-center justify-center px-4 py-3 bg-coffee text-cream-light text-sm font-medium tracking-wider rounded-sm hover:bg-coffee-dark transition-colors">
+                    <i class="fa-regular fa-calendar-days mr-2"></i> 立即線上預約
+                </a>
+                <p class="text-center text-xs text-coffee-light">台北市大安區預約制試衣空間</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Slider Area with Premium Accents -->
+    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden bg-milktea">
+        <!-- Visual Background Layer with Parallax effect / high quality fashion overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-coffee-dark/20 z-10"></div>
+            <img class="w-full h-full object-cover object-center scale-105 animate-[pulse_6s_infinite_alternate]" 
+                 src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1600&q=80" 
+                 alt="Matin & Co. Elegant Collection Grid">
+        </div>
+
+        <!-- Subtle Text and Floating UI Elements -->
+        <div class="relative z-20 text-center px-4 sm:px-6 lg:px-8 text-cream-light">
+            <span class="inline-block tracking-widest text-xs uppercase text-cream-light/80 mb-4 bg-coffee-dark/30 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/20 font-light">
+                SEOUL CURATED WEAR
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-normal tracking-wider mb-6 drop-shadow-md text-white">
+                Chic & Gentle
+            </h1>
+            <p class="text-sm sm:text-base md:text-lg max-w-xl mx-auto font-light tracking-widest leading-relaxed text-cream-light/95 drop-shadow">
+                日常通勤與知性生活的溫柔著裝，在簡約中感知溫度。
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#collection" class="w-full sm:w-auto px-8 py-3.5 bg-cream-light text-coffee text-xs font-semibold tracking-widest uppercase hover:bg-coffee hover:text-cream-light transition-all duration-300 rounded-sm shadow-lg">
+                    探索全新系列
+                </a>
+                <a href="#reservation" class="w-full sm:w-auto px-8 py-3.5 border border-white text-white text-xs font-semibold tracking-widest uppercase hover:bg-white/10 transition-all duration-300 backdrop-blur-xs rounded-sm">
+                    預約一對一專屬試穿
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom Page Indicator Anchor -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+            <a href="#concept" class="flex flex-col items-center gap-2 text-white/75 hover:text-white transition-colors duration-300" aria-label="向下滾動">
+                <span class="text-[10px] tracking-widest uppercase font-light">SCROLL</span>
+                <i class="fa-solid fa-chevron-down text-sm animate-bounce"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Brand Philosophy Section with Multi-tab Details -->
+    <section id="concept" class="py-24 bg-milktea-light border-y border-milktea-dark/30 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-3xl mx-auto">
+                <span class="text-xs tracking-widest text-coffee-light uppercase font-semibold block mb-3">Our Philosophy</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-normal text-coffee-dark mb-10 tracking-widest">
+                    「 讓每一件衣服，成為展現自信的日常選擇 」
+                </h2>
+                <p class="text-coffee-light leading-loose tracking-widest text-sm md:text-base mb-12">
+                    我們相信，美不需刻意張揚。Matin & Co. 親自赴韓選品，專注於親膚優質的面料、俐落的版型與沈穩雅緻的奶茶、莫蘭迪色調。不論是講求氣場的商務通勤，還是舒適愜意的午後日常，在這裡都能找到專屬妳的溫柔姿態。
+                </p>
+            </div>
+
+            <!-- Conceptual Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-5xl mx-auto text-left">
+                <div class="bg-cream-light p-8 rounded-sm border border-milktea-dark/40 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-milktea text-coffee flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-feather"></i>
+                    </div>
+                    <h3 class="font-serif text-lg text-coffee-dark font-medium mb-3 tracking-wider">01. 嚴選極致面料</h3>
+                    <p class="text-xs text-coffee-light leading-relaxed tracking-wider">
+                        挑選細緻針織、輕軟羊毛、以及防皺微光澤襯衫布，讓穿著成為感官最奢華的享受。
+                    </p>
+                </div>
+                <div class="bg-cream-light p-8 rounded-sm border border-milktea-dark/40 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-milktea text-coffee flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-serif text-lg text-coffee-dark font-medium mb-3 tracking-wider">02. 亞洲身形裁切</h3>
+                    <p class="text-xs text-coffee-light leading-relaxed tracking-wider">
+                        針對亞洲女性身形改良，微寬鬆版型巧妙修飾腰身，西裝墊肩兼具修飾與無比舒適性。
+                    </p>
+                </div>
+                <div class="bg-cream-light p-8 rounded-sm border border-milktea-dark/40 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-10 h-10 rounded-full bg-milktea text-coffee flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-lg text-coffee-dark font-medium mb-3 tracking-wider">03. 永續膠囊衣櫥</h3>
+                    <p class="text-xs text-coffee-light leading-relaxed tracking-wider">
+                        不盲從快時尚。低飽和色系的互相搭配性極佳，數件單品即可延展出數十種優雅穿搭。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook / Outfit Inspiration Section -->
+    <section id="lookbook" class="py-24 bg-cream-light overflow-hidden scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-xs tracking-widest text-coffee-light uppercase font-semibold block mb-3">Seasonal Styling</span>
+                    <h2 class="font-serif text-3xl font-normal tracking-widest text-coffee-dark">
+                        溫柔穿搭提案
+                    </h2>
+                </div>
+                <p class="text-xs text-coffee-light mt-3 md:mt-0 tracking-widest max-w-sm">
+                    以首爾漢南洞街頭為底蘊，汲取慵懶且精緻的穿搭養分。
+                </p>
+            </div>
+
+            <!-- Masonry Grid Style Lookbook -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="group relative overflow-hidden h-[450px] rounded-sm shadow-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" 
+                         alt="慵懶午後知性 look" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-[10px] tracking-widest text-goldAccent font-semibold uppercase">Style 01</span>
+                            <h4 class="font-serif text-base tracking-wide mt-1">慵懶午後 ． 羊毛罩衫與褶皺長褲</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="group relative overflow-hidden h-[450px] rounded-sm shadow-sm cursor-pointer lg:translate-y-6">
+                    <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80" 
+                         alt="都會商務穿搭 look" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-[10px] tracking-widest text-goldAccent font-semibold uppercase">Style 02</span>
+                            <h4 class="font-serif text-base tracking-wide mt-1">都會步調 ． 襯衫與微修身西裝外罩</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="group relative overflow-hidden h-[450px] rounded-sm shadow-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80" 
+                         alt="首爾巷弄度假 look" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-[10px] tracking-widest text-goldAccent font-semibold uppercase">Style 03</span>
+                            <h4 class="font-serif text-base tracking-wide mt-1">春季午後 ． 壓褶綁帶柔美連身裙</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="group relative overflow-hidden h-[450px] rounded-sm shadow-sm cursor-pointer lg:translate-y-6">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80" 
+                         alt="極簡剪裁高街 look" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-coffee-dark/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white">
+                            <span class="text-[10px] tracking-widest text-goldAccent font-semibold uppercase">Style 04</span>
+                            <h4 class="font-serif text-base tracking-wide mt-1">極簡自信 ． 莫蘭迪長大衣風範</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Collection Catalog with Filtering and Try-on Actions -->
+    <section id="collection" class="py-24 bg-cream-light border-t border-milktea-dark/30 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs tracking-widest text-coffee-light uppercase font-semibold block mb-3">The Curated Collection</span>
+                <h2 class="font-serif text-3xl font-medium tracking-widest text-coffee-dark mb-4">The Edit 精選單品</h2>
+                <div class="w-12 h-0.5 bg-coffee-light/30 mx-auto"></div>
+            </div>
+
+            <!-- Filter Categories Component -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 max-w-3xl mx-auto">
+                <button data-filter="all" class="filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-coffee-light bg-coffee text-cream-light rounded-sm">
+                    全部品項
+                </button>
+                <button data-filter="knitwear" class="filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-milktea hover:border-coffee-light hover:text-coffee-dark text-coffee-light rounded-sm">
+                    針織系列
+                </button>
+                <button data-filter="shirts" class="filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-milktea hover:border-coffee-light hover:text-coffee-dark text-coffee-light rounded-sm">
+                    襯衫上衣
+                </button>
+                <button data-filter="outerwear" class="filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-milktea hover:border-coffee-light hover:text-coffee-dark text-coffee-light rounded-sm">
+                    外套大衣
+                </button>
+                <button data-filter="dress" class="filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-milktea hover:border-coffee-light hover:text-coffee-dark text-coffee-light rounded-sm">
+                    洋裝連身
+                </button>
+                <button data-filter="pants" class="filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-milktea hover:border-coffee-light hover:text-coffee-dark text-coffee-light rounded-sm">
+                    下單長褲
+                </button>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                <!-- Dynamic products injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Physical Space Atmosphere -->
+    <section id="space" class="py-24 bg-milktea-light scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative group overflow-hidden rounded-sm shadow-md h-[400px] sm:h-[500px]">
+                    <div class="absolute inset-0 bg-coffee-dark/10 group-hover:bg-transparent transition-all duration-500 z-10"></div>
+                    <img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
+                         src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80" 
+                         alt="Matin & Co. Da'an Showroom Corner">
+                </div>
+                <div class="space-y-6">
+                    <span class="text-xs tracking-widest text-coffee-light uppercase font-semibold block">Taipei Showroom</span>
+                    <h3 class="font-serif text-2xl md:text-3xl text-coffee-dark tracking-widest">
+                        台北巷弄間的首爾角落
+                    </h3>
+                    <p class="text-sm text-coffee-light tracking-widest">
+                        大安區一隅 ． 預約制精緻一對一試衣體驗
+                    </p>
+                    <div class="h-0.5 w-16 bg-coffee-light/30"></div>
+                    <p class="text-sm text-coffee-dark leading-relaxed tracking-wider">
+                        我們打破了傳統店鋪的擁擠與嘈雜，在大安區的老洋房中，鋪設了極為細緻的土耳其羊毛地毯，搭配微暖黃的燈光和實木陳列櫃。
+                    </p>
+                    <p class="text-sm text-coffee-dark leading-relaxed tracking-wider">
+                        每天僅開放五組客人線上預約，在此妳可以獨享 90 分鐘與閨蜜、另一半或專業穿搭師的沉浸對談。我們備妥現沖的韓式大麥茶或手沖咖啡，誠摯地邀請妳放鬆步調，與美麗邂逅。
+                    </p>
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                        <div class="flex items-center gap-3 text-xs text-coffee-light">
+                            <i class="fa-solid fa-map-location-dot text-coffee"></i>
+                            <span>台北市大安區光復南路 (預約後提供完整地址)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-coffee-light">
+                            <i class="fa-regular fa-clock text-coffee"></i>
+                            <span>周二至周日 13:00 - 21:00 (周一店休)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Interactive Booking Calendar Container -->
+    <section id="reservation" class="py-24 bg-cream-light scroll-mt-20 border-t border-milktea-dark/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-xs tracking-widest text-coffee-light uppercase font-semibold block mb-3">Reserve Your Session</span>
+                <h2 class="font-serif text-3xl font-medium tracking-widest text-coffee-dark mb-4">預約私人試衣時段</h2>
+                <p class="text-xs text-coffee-light tracking-widest">專屬穿搭顾问 ． 獨立試衣空間 ． 精緻飲品招待</p>
+                <div class="w-12 h-0.5 bg-coffee-light/30 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Interactive Booking Steps Card -->
+            <div class="bg-milktea-light/60 border border-milktea-dark p-6 sm:p-10 rounded-sm shadow-md">
+                <form id="booking-form" class="space-y-8">
+                    <!-- Step Indicator -->
+                    <div class="flex justify-between items-center text-xs tracking-widest text-coffee-light uppercase border-b border-milktea-dark pb-4">
+                        <span class="font-semibold text-coffee-dark">1. 基本資料</span>
+                        <span>&rarr;</span>
+                        <span class="opacity-70">2. 選定日期</span>
+                        <span>&rarr;</span>
+                        <span class="opacity-70">3. 偏好調查</span>
+                    </div>
+
+                    <!-- Step 1: Client Info Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-coffee-light mb-2">預約人姓名 *</label>
+                            <input type="text" id="booking-name" required placeholder="如：溫小姐" 
+                                   class="w-full bg-cream-light border border-milktea-dark text-coffee-dark text-sm px-4 py-3 focus:outline-none focus:border-coffee transition-all rounded-sm placeholder:text-coffee-light/45">
+                        </div>
+                        <div>
+                            <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-coffee-light mb-2">聯絡行動電話 *</label>
+                            <input type="tel" id="booking-phone" required placeholder="如：0912345678" 
+                                   class="w-full bg-cream-light border border-milktea-dark text-coffee-dark text-sm px-4 py-3 focus:outline-none focus:border-coffee transition-all rounded-sm placeholder:text-coffee-light/45">
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Appointment Specifics -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-coffee-light mb-2">預約試穿日期 *</label>
+                            <input type="date" id="booking-date" required 
+                                   class="w-full bg-cream-light border border-milktea-dark text-coffee-dark text-sm px-4 py-3 focus:outline-none focus:border-coffee transition-all rounded-sm">
+                        </div>
+                        <div>
+                            <label for="booking-time" class="block text-xs font-semibold uppercase tracking-wider text-coffee-light mb-2">預約時段 *</label>
+                            <select id="booking-time" required 
+                                    class="w-full bg-cream-light border border-milktea-dark text-coffee-dark text-sm px-4 py-3 focus:outline-none focus:border-coffee transition-all rounded-sm">
+                                <option value="" disabled selected>請選擇預約時段</option>
+                                <option value="13:30 - 15:00">13:30 - 15:00</option>
+                                <option value="15:30 - 17:00">15:30 - 17:00</option>
+                                <option value="17:30 - 19:00">17:30 - 19:00</option>
+                                <option value="19:30 - 21:00">19:30 - 21:00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Fashion Preference Checklist -->
+                    <div class="space-y-4">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-coffee-light">您想著重尋找的款式？ (可多選)</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center p-3 bg-cream-light border border-milktea-dark rounded-sm cursor-pointer hover:border-coffee-light transition-all">
+                                <input type="checkbox" name="preferences" value="針織衫" class="accent-coffee mr-2.5">
+                                <span class="text-xs text-coffee-dark">針織系列</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-cream-light border border-milktea-dark rounded-sm cursor-pointer hover:border-coffee-light transition-all">
+                                <input type="checkbox" name="preferences" value="俐落襯衫" class="accent-coffee mr-2.5">
+                                <span class="text-xs text-coffee-dark">襯衫上衣</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-cream-light border border-milktea-dark rounded-sm cursor-pointer hover:border-coffee-light transition-all">
+                                <input type="checkbox" name="preferences" value="西裝大衣" class="accent-coffee mr-2.5">
+                                <span class="text-xs text-coffee-dark">外套大衣</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-cream-light border border-milktea-dark rounded-sm cursor-pointer hover:border-coffee-light transition-all">
+                                <input type="checkbox" name="preferences" value="溫柔洋裝" class="accent-coffee mr-2.5">
+                                <span class="text-xs text-coffee-dark">連身洋裝</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-cream-light border border-milktea-dark rounded-sm cursor-pointer hover:border-coffee-light transition-all">
+                                <input type="checkbox" name="preferences" value="修身下裝" class="accent-coffee mr-2.5">
+                                <span class="text-xs text-coffee-dark">西褲/長裙</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-cream-light border border-milktea-dark rounded-sm cursor-pointer hover:border-coffee-light transition-all">
+                                <input type="checkbox" name="preferences" value="配飾" class="accent-coffee mr-2.5">
+                                <span class="text-xs text-coffee-dark">包款配飾</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Client Specific Request -->
+                    <div>
+                        <label for="booking-notes" class="block text-xs font-semibold uppercase tracking-wider text-coffee-light mb-2">額外留言或穿搭困擾（選填）</label>
+                        <textarea id="booking-notes" rows="3" placeholder="例如：尋找適合重要婚禮主持、或是約會通勤兩相宜的穿搭方案..."
+                                  class="w-full bg-cream-light border border-milktea-dark text-coffee-dark text-sm px-4 py-3 focus:outline-none focus:border-coffee transition-all rounded-sm placeholder:text-coffee-light/45"></textarea>
+                    </div>
+
+                    <!-- CTA Submission Button -->
+                    <div class="text-center">
+                        <button type="submit" class="w-full md:w-auto px-10 py-4 bg-coffee text-white text-xs font-bold tracking-widest uppercase hover:bg-coffee-dark transition-all duration-300 rounded-sm shadow-md">
+                            送出預約申請
+                        </button>
+                        <p class="text-[10px] text-coffee-light mt-3 leading-relaxed">
+                            ※ 送出後穿搭秘書將於 24 小時內與您電話確認，方算正式預約成功。
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aesthetic Brand FAQ Accordions -->
+    <section class="py-24 bg-milktea-light">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-xs tracking-widest text-coffee-light uppercase font-semibold block mb-3">Customer Care</span>
+                <h2 class="font-serif text-2xl font-medium tracking-widest text-coffee-dark">常見預約問題</h2>
+                <div class="w-12 h-0.5 bg-coffee-light/30 mx-auto mt-4"></div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-cream-light rounded-sm border border-milktea-dark overflow-hidden transition-all duration-300">
+                    <button class="faq-btn flex justify-between items-center w-full px-6 py-5 text-left text-sm font-semibold text-coffee-dark hover:text-coffee transition-colors">
+                        <span>預約試衣是否收取額外費用？</span>
+                        <i class="fa-solid fa-plus text-xs text-coffee-light transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-cream-light/50">
+                        <p class="px-6 pb-5 text-xs text-coffee-light leading-relaxed tracking-wider border-t border-milktea/50 pt-3">
+                            為了提供最高品質的一對一專屬顧問體驗，試衣預約完全免費。每次體驗享 90 分鐘獨立空間，現場備有韓茶、微甜咖啡招待。絕無強迫消費壓力，期望您在此放鬆自在地試穿。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-cream-light rounded-sm border border-milktea-dark overflow-hidden transition-all duration-300">
+                    <button class="faq-btn flex justify-between items-center w-full px-6 py-5 text-left text-sm font-semibold text-coffee-dark hover:text-coffee transition-colors">
+                        <span>預約人數上限是多少？</span>
+                        <i class="fa-solid fa-plus text-xs text-coffee-light transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-cream-light/50">
+                        <p class="px-6 pb-5 text-xs text-coffee-light leading-relaxed tracking-wider border-t border-milktea/50 pt-3">
+                            為了維持個人私密性及寬敞度，一場預約建議人數為 1 ~ 3 人（可陪同）。您與伴侶或閨蜜可以共同享受一對一服務。若超過 3 人請於預約表單中「額外留言」告知，我們將另行安排空间。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-cream-light rounded-sm border border-milktea-dark overflow-hidden transition-all duration-300">
+                    <button class="faq-btn flex justify-between items-center w-full px-6 py-5 text-left text-sm font-semibold text-coffee-dark hover:text-coffee transition-colors">
+                        <span>現場選中可以直接帶回家嗎？</span>
+                        <i class="fa-solid fa-plus text-xs text-coffee-light transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-cream-light/50">
+                        <p class="px-6 pb-5 text-xs text-coffee-light leading-relaxed tracking-wider border-t border-milktea/50 pt-3">
+                            實體空間備有一定數量的全新現貨，可供您試穿滿意後直接付款帶走。部分熱銷韓國斷貨款式、或需要特定尺寸的訂製品，我們也提供極速韓國空運預購，約 7-14 工作天為您寄達。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aesthetic Premium Footer Section -->
+    <footer class="bg-coffee text-cream-light py-16 scroll-mt-20 border-t border-coffee-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/10">
+                <!-- Col 1: About -->
+                <div class="md:col-span-4 space-y-4">
+                    <span class="font-serif text-2xl font-semibold tracking-widest text-cream-light block">Matin & Co.</span>
+                    <p class="text-xs text-cream-light/70 leading-loose tracking-widest max-w-sm">
+                        嚴選自首爾最新穎的知性通勤美學。藉由細緻天然的纖維、落落大方的裁剪，向世人傳遞妳隱而不宣的自信與從容之美。
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="text-cream-light/70 hover:text-white transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram text-lg"></i></a>
+                        <a href="#" class="text-cream-light/70 hover:text-white transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                        <a href="#" class="text-cream-light/70 hover:text-white transition-colors" aria-label="Line Account"><i class="fa-brands fa-line text-lg"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="md:col-span-4 space-y-4 md:pl-8">
+                    <h4 class="text-xs font-bold tracking-widest uppercase text-goldAccent">選物導航</h4>
+                    <div class="grid grid-cols-2 gap-3 text-xs text-cream-light/70">
+                        <a href="#concept" class="hover:text-white transition-colors">品牌理念</a>
+                        <a href="#collection" class="hover:text-white transition-colors">針織襯衫</a>
+                        <a href="#lookbook" class="hover:text-white transition-colors">穿搭指南</a>
+                        <a href="#collection" class="hover:text-white transition-colors">知性大衣</a>
+                        <a href="#space" class="hover:text-white transition-colors">實體陳列</a>
+                        <a href="#reservation" class="hover:text-white transition-colors">預約體驗</a>
+                    </div>
+                </div>
+
+                <!-- Col 3: Newsletter Sign-up -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="text-xs font-bold tracking-widest uppercase text-goldAccent">訂閱美好知己信</h4>
+                    <p class="text-xs text-cream-light/70 leading-relaxed tracking-wider">
+                        搶先收到韓國本季熱門穿搭、限時免運福利與VIP特賣。
+                    </p>
+                    <form id="subscribe-form" class="flex gap-2">
+                        <input type="email" required placeholder="您的電子信箱" 
+                               class="bg-white/5 border border-white/20 text-cream-light text-xs px-4 py-3 focus:outline-none focus:border-white transition-colors flex-grow rounded-sm placeholder:text-cream-light/30">
+                        <button type="submit" class="bg-cream-light text-coffee text-xs font-semibold tracking-widest px-5 hover:bg-goldAccent hover:text-coffee-dark transition-colors rounded-sm uppercase">
+                            訂閱
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Copyright and legal metadata -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-cream-light/50 tracking-wider">
+                <p class="mb-4 sm:mb-0">© 2026 Matin & Co. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">隱私權條款</a>
+                    <a href="#" class="hover:text-white transition-colors">服務聲明</a>
+                    <span>台北市大安區預約制選物沙龍</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer: Selected Items for Showroom Try-on -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-coffee-dark/50 backdrop-blur-xs transition-opacity" id="cart-drawer-overlay"></div>
+        
+        <div class="absolute inset-y-0 right-0 pl-10 max-w-full flex">
+            <!-- Sliding panel -->
+            <div class="w-screen max-w-md bg-cream-light shadow-2xl flex flex-col justify-between">
+                <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                    <div class="flex items-start justify-between pb-6 border-b border-milktea-dark">
+                        <h2 class="font-serif text-lg text-coffee-dark tracking-widest">
+                            <i class="fa-solid fa-bag-shopping mr-2 text-coffee-light"></i> 預約試穿袋
+                        </h2>
+                        <button id="close-cart-btn" class="p-2 text-coffee-light hover:text-coffee-dark">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Selected items list -->
+                    <div class="mt-8">
+                        <div class="flow-root">
+                            <p id="empty-cart-msg" class="text-sm text-center text-coffee-light py-12">
+                                試穿袋空空如也，點擊單品下方的「預約試穿」加到試裝清單中。
+                            </p>
+                            <ul id="cart-items-list" class="-my-6 divide-y divide-milktea-dark/60">
+                                <!-- Cart Items Dynamic Generation -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Checkout CTB -->
+                <div class="border-t border-milktea-dark py-6 px-4 sm:px-6 bg-milktea-light/40 space-y-4">
+                    <div class="flex justify-between text-sm font-semibold text-coffee-dark tracking-wider">
+                        <span>預計預約試穿件數</span>
+                        <span id="cart-total-qty">0 件</span>
+                    </div>
+                    <p class="text-[11px] text-coffee-light leading-relaxed">
+                        選定的衣服將為您在台北 Showroom 實體店提前準備好特定尺寸與色彩，提供尊榮的無感試穿。
+                    </p>
+                    <a href="#reservation" id="cart-checkout-btn" class="w-full inline-flex items-center justify-center px-6 py-4 bg-coffee text-white text-xs font-bold tracking-widest uppercase hover:bg-coffee-dark transition-all rounded-sm shadow-md">
+                        帶着清單去預約時段
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawer: Beautiful Wishlist List -->
+    <div id="wishlist-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-coffee-dark/50 backdrop-blur-xs transition-opacity" id="wishlist-drawer-overlay"></div>
+        
+        <div class="absolute inset-y-0 right-0 pl-10 max-w-full flex">
+            <!-- Sliding panel -->
+            <div class="w-screen max-w-md bg-cream-light shadow-2xl flex flex-col justify-between">
+                <div class="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
+                    <div class="flex items-start justify-between pb-6 border-b border-milktea-dark">
+                        <h2 class="font-serif text-lg text-coffee-dark tracking-widest">
+                            <i class="fa-regular fa-heart mr-2 text-coffee-light"></i> 我的願望清單
+                        </h2>
+                        <button id="close-wishlist-btn" class="p-2 text-coffee-light hover:text-coffee-dark">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Selected items list -->
+                    <div class="mt-8">
+                        <div class="flow-root">
+                            <p id="empty-wishlist-msg" class="text-sm text-center text-coffee-light py-12">
+                                尚未收藏任何心水單品。在商品卡片點擊愛心收藏！
+                            </p>
+                            <ul id="wishlist-items-list" class="-my-6 divide-y divide-milktea-dark/60">
+                                <!-- Wishlist Items Dynamic Generation -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-milktea-dark py-6 px-4 sm:px-6 bg-milktea-light/40">
+                    <button id="close-wish-continue" class="w-full inline-flex items-center justify-center px-6 py-3.5 border border-coffee-light text-coffee text-xs font-semibold tracking-widest uppercase hover:bg-coffee hover:text-white transition-all rounded-sm">
+                        繼續探索
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal Popup -->
+    <div id="product-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+        <!-- Modal backdrop -->
+        <div class="fixed inset-0 bg-coffee-dark/60 backdrop-blur-xs transition-opacity" id="modal-overlay"></div>
+
+        <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-0">
+            <!-- Modal Box -->
+            <div class="relative bg-cream-light rounded-sm text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-2xl sm:w-full border border-milktea-dark">
+                <!-- Close Button -->
+                <button id="close-modal-btn" class="absolute top-4 right-4 z-10 p-2 text-coffee-light hover:text-coffee-dark rounded-full bg-cream-light/80 backdrop-blur-xs transition-all">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Image Wrapper -->
+                    <div class="h-80 md:h-auto overflow-hidden bg-cream-dark">
+                        <img id="modal-img" class="w-full h-full object-cover" src="" alt="產品大圖">
+                    </div>
+
+                    <!-- Information Wrapper -->
+                    <div class="p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span id="modal-category" class="text-[10px] tracking-widest text-coffee-light uppercase font-bold">Category</span>
+                            <h3 id="modal-name" class="font-serif text-xl font-medium text-coffee-dark mt-2 tracking-wide">法式軟糯圓領針織上衣</h3>
+                            <div class="flex items-center gap-3 mt-3">
+                                <span id="modal-price" class="text-sm font-semibold text-coffee-dark">NT$ 1,680</span>
+                                <span class="text-[10px] bg-milktea text-coffee-light px-2 py-0.5 rounded-xs font-medium">韓國特選直送</span>
+                            </div>
+                            
+                            <hr class="my-4 border-milktea-dark">
+                            
+                            <p id="modal-desc" class="text-xs text-coffee leading-relaxed tracking-wider">
+                                細滑軟糯手感，圓領修飾頸部線條，簡約基本款，極高百搭度。適合冷氣房通勤及春季街頭搭配。
+                            </p>
+
+                            <div class="mt-4 space-y-2 text-[11px] text-coffee-light">
+                                <p><strong class="text-coffee-dark font-medium">面料成分：</strong>羊毛 30%, 柔軟人造絲 70%</p>
+                                <p><strong class="text-coffee-dark font-medium">清洗建議：</strong>建議輕柔手洗或放網袋低速乾洗</p>
+                                <p><strong class="text-coffee-dark font-medium">適合尺寸：</strong>Free Size (S - L 號皆適宜)</p>
+                            </div>
+                        </div>
+
+                        <!-- CTA Options -->
+                        <div class="mt-8 space-y-3">
+                            <button id="modal-add-to-cart" class="w-full inline-flex items-center justify-center px-4 py-3 bg-coffee text-cream-light text-xs font-semibold tracking-widest uppercase hover:bg-coffee-dark transition-all rounded-sm shadow-sm">
+                                <i class="fa-solid fa-bag-shopping mr-2"></i> 加入試穿預約清單
+                            </button>
+                            <button id="modal-add-to-wishlist" class="w-full inline-flex items-center justify-center px-4 py-3 border border-milktea-dark text-coffee-light text-xs font-semibold tracking-widest uppercase hover:border-coffee hover:text-coffee-dark transition-all rounded-sm">
+                                <i class="fa-regular fa-heart mr-2"></i> 收藏到願望清單
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom elegant toast alerts -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- MAIN INTERACTIVE JAVASCRIPT -->
+    <script>
+        // 1. Curated Product Data Object
+        const products = [
+            {
+                id: 1,
+                name: '法式軟糯圓領羊絨針織上衣',
+                category: 'knitwear',
+                categoryLabel: 'Knitwear',
+                price: 1680,
+                desc: '本季最推薦的軟糯基本款，極其細膩的觸感，即便單穿也完全不刺肌。精心調整的圓領深度，精妙修飾鎖骨線條，氣質滿分。',
+                material: '30% 精細羊絨, 70% 特級天絲人造絲',
+                care: '建議裝袋低溫輕柔洗滌，平鋪晾乾，不可烘乾。',
+                img: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                name: '高質感微光澤雙口袋絲質襯衫',
+                category: 'shirts',
+                categoryLabel: 'Shirts',
+                price: 1480,
+                desc: '帶有珍珠微光感的高級襯衫面料，不挑膚色，通勤自帶優雅光暈。胸前雙大口袋設計，增添一絲率性灑脫，俐落幹練。',
+                material: '100% 莫代爾天絲 (Modal Silk)',
+                care: '手洗或冷水柔洗，中溫熨燙。',
+                img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                name: '韓系知性合身微墊肩西裝外套',
+                category: 'outerwear',
+                categoryLabel: 'Outerwear',
+                price: 2980,
+                desc: '韓系直筒知性版型。精心設計的薄款透氣墊肩，不會過於誇張，卻完美矯正亞洲女性的窄肩溜肩，穿出絕佳頭肩比例。',
+                material: '70% 萊賽爾纖維, 25% 嫘縈, 5% 彈性纖維',
+                care: '強烈推薦專業乾洗，以維持俐落版型。',
+                img: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: '溫柔氣質荷葉邊壓褶綁帶洋裝',
+                category: 'dress',
+                categoryLabel: 'Dress',
+                price: 2180,
+                desc: '奶茶色調的優雅雪紡洋裝。全身手工風琴壓褶，走動時帶有輕盈飄逸的空氣感。腰部抽繩可自由調節，微露鎖骨的優雅法式領口。',
+                material: '100% 環保人造聚酯纖維 (抗皺透氣雪紡)',
+                care: '置入細網洗衣袋柔洗，懸掛陰乾，免熨燙。',
+                img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                name: '俐落高腰雙褶皺微直筒西裝褲',
+                category: 'pants',
+                categoryLabel: 'Pants',
+                price: 1580,
+                desc: '完美遮瑕高腰直筒西褲。高腰處雙抓褶設計，能包容所有腹部微肉，寬褲腿顯現修長高挑的身姿。抗皺垂順，通勤出差最完美選擇。',
+                material: '80% 嫘縈混紡, 20% 高彈性纖維',
+                care: '常規低溫洗滌，懸掛垂直晾乾，低溫懸掛整燙。',
+                img: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                name: '落肩慵懶混紡羊毛粗坑條針織外罩衫',
+                category: 'knitwear',
+                categoryLabel: 'Knitwear',
+                price: 2280,
+                desc: '秋冬換季的百搭氣質利器。鬆緊適宜的落肩剪裁，帶來韓式街頭的隨性與精緻。溫馨暖白粗坑條結構，視覺極具層次厚重感。',
+                material: '50% 澳洲進口美利奴羊毛, 50% 抗起球纖維',
+                care: '建議專業乾洗或使用專業羊毛洗劑冷水輕柔手洗。',
+                img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // 2. Global Interactive State Holders
+        let cart = [];
+        let wishlist = [];
+        let activeQuickViewId = null;
+
+        // 3. Document Elements Selection
+        const productGrid = document.getElementById('product-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cartBadgeCount = document.getElementById('cart-badge-count');
+        const wishlistBadge = document.getElementById('wishlist-badge');
+        
+        // Drawer togglers
+        const cartDrawer = document.getElementById('cart-drawer');
+        const wishlistDrawer = document.getElementById('wishlist-drawer');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const productModal = document.getElementById('product-modal');
+
+        // Helper: Dynamic Toast Generator
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = `p-4 bg-cream shadow-lg border border-milktea-dark rounded-sm flex items-center justify-between text-xs tracking-wider transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
+            
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-circle-check text-coffee-light mr-3 text-sm"></i>' 
+                : '<i class="fa-solid fa-circle-info text-goldAccent mr-3 text-sm"></i>';
+            
+            toast.innerHTML = `
+                <div class="flex items-center text-coffee-dark font-medium">
+                    ${icon}
+                    <span>${message}</span>
+                </div>
+                <button class="ml-4 text-coffee-light hover:text-coffee-dark">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Animation Trigger
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+            
+            // Auto close logic
+            const dismiss = setTimeout(() => {
+                closeToast(toast);
+            }, 4000);
+            
+            toast.querySelector('button').addEventListener('click', () => {
+                clearTimeout(dismiss);
+                closeToast(toast);
+            });
+        }
+
+        function closeToast(toast) {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Display products based on active category
+        function renderProducts(filter = 'all') {
+            productGrid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+            
+            filtered.forEach(product => {
+                const isSaved = wishlist.includes(product.id);
+                const isInCart = cart.some(item => item.id === product.id);
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'group flex flex-col justify-between h-full bg-cream p-4 rounded-sm border border-transparent hover:border-milktea-dark transition-all duration-300';
+                
+                productCard.innerHTML = `
+                    <div class="relative overflow-hidden bg-cream-dark h-[400px] mb-4 cursor-pointer" onclick="openQuickView(${product.id})">
+                        <img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
+                             src="${product.img}" alt="${product.name}">
+                        <!-- Floating Action Tags -->
+                        <button class="wish-toggle-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-cream-light/80 hover:bg-cream-light backdrop-blur-xs flex items-center justify-center text-coffee-light hover:text-coffee-dark shadow-xs transition-colors duration-200 z-10"
+                                data-id="${product.id}" aria-label="收藏商品">
+                            <i class="${isSaved ? 'fa-solid text-coffee-dark' : 'fa-regular'} fa-heart"></i>
+                        </button>
+                        <div class="absolute bottom-3 left-3 bg-coffee/80 backdrop-blur-xs text-cream-light text-[10px] tracking-widest font-semibold px-3 py-1 rounded-xs uppercase">
+                            Curated Seoul
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[11px] text-coffee-light tracking-widest uppercase">${product.categoryLabel}</span>
+                            <span class="text-xs font-semibold text-coffee-dark">NT$ ${product.price.toLocaleString()}</span>
+                        </div>
+                        <h3 class="font-serif text-sm text-coffee-dark tracking-wide font-medium cursor-pointer hover:text-coffee transition-colors" 
+                            onclick="openQuickView(${product.id})">
+                            ${product.name}
+                        </h3>
+                    </div>
+                    <!-- Quick booking interaction -->
+                    <button class="add-to-cart-btn mt-4 w-full py-2.5 border border-milktea hover:border-coffee-light text-xs tracking-widest font-semibold uppercase text-coffee-light hover:text-coffee-dark transition-all duration-300 rounded-xs"
+                            data-id="${product.id}">
+                        ${isInCart ? '<i class="fa-solid fa-check mr-1.5 text-goldAccent"></i> 已在預約袋' : '預約現場試穿'}
+                    </button>
+                `;
+                
+                productGrid.appendChild(productCard);
+            });
+            
+            // Re-bind actions to newly rendered element nodes
+            bindCatalogActions();
+        }
+
+        // Cart drawer content synchronizer
+        function updateCartUI() {
+            const listContainer = document.getElementById('cart-items-list');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const checkoutBtn = document.getElementById('cart-checkout-btn');
+            const totalQtyText = document.getElementById('cart-total-qty');
+            
+            listContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                checkoutBtn.classList.add('pointer-events-none', 'opacity-50');
+                cartBadgeCount.classList.add('hidden');
+                totalQtyText.innerText = '0 件';
+                return;
+            }
+            
+            emptyMsg.classList.add('hidden');
+            checkoutBtn.classList.remove('pointer-events-none', 'opacity-50');
+            cartBadgeCount.classList.remove('hidden');
+            
+            let totalQty = 0;
+            
+            cart.forEach(item => {
+                totalQty += item.qty;
+                const li = document.createElement('li');
+                li.className = 'py-6 flex';
+                li.innerHTML = `
+                    <div class="flex-shrink-0 w-20 h-24 border border-milktea-dark rounded-sm overflow-hidden bg-cream-dark">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="ml-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-coffee-dark tracking-wide">
+                                <h3>${item.name}</h3>
+                                <p class="ml-4">NT$ ${item.price.toLocaleString()}</p>
+                            </div>
+                            <p class="mt-1 text-[11px] text-coffee-light uppercase">${item.categoryLabel}</p>
+                        </div>
+                        <div class="flex-1 flex items-end justify-between text-xs">
+                            <div class="flex items-center border border-milktea-dark rounded-sm bg-cream-light scale-90 -ml-2">
+                                <button class="qty-minus-btn px-2 py-1 text-coffee-light hover:text-coffee-dark" data-id="${item.id}">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="px-2 font-bold text-coffee-dark">${item.qty}</span>
+                                <button class="qty-plus-btn px-2 py-1 text-coffee-light hover:text-coffee-dark" data-id="${item.id}">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <button class="remove-cart-btn text-xs text-coffee-light hover:text-coffee-dark font-medium underline" data-id="${item.id}">
+                                移出
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listContainer.appendChild(li);
+            });
+            
+            cartBadgeCount.innerText = totalQty;
+            totalQtyText.innerText = `${totalQty} 件`;
+            
+            // Bind newly generated buttons
+            bindCartQtyActions();
+        }
+
+        // Wishlist drawer elements compiler
+        function updateWishlistUI() {
+            const listContainer = document.getElementById('wishlist-items-list');
+            const emptyMsg = document.getElementById('empty-wishlist-msg');
+            
+            listContainer.innerHTML = '';
+            
+            if (wishlist.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                wishlistBadge.classList.add('hidden');
+                return;
+            }
+            
+            emptyMsg.classList.add('hidden');
+            wishlistBadge.classList.remove('hidden');
+            
+            wishlist.forEach(id => {
+                const product = products.find(p => p.id === id);
+                if (!product) return;
+                
+                const li = document.createElement('li');
+                li.className = 'py-6 flex items-center justify-between';
+                li.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 w-16 h-20 border border-milktea-dark rounded-sm overflow-hidden bg-cream-dark">
+                            <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-xs font-semibold text-coffee-dark tracking-wide">${product.name}</h4>
+                            <p class="text-xs font-semibold text-coffee-light mt-1">NT$ ${product.price.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                        <button class="wish-add-to-cart px-3 py-1.5 bg-coffee hover:bg-coffee-dark text-white text-[10px] tracking-widest font-semibold uppercase rounded-xs transition-all" data-id="${product.id}">
+                            加入試衣
+                        </button>
+                        <button class="remove-wish-btn text-[10px] text-coffee-light hover:text-coffee-dark underline" data-id="${product.id}">
+                            移除
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(li);
+            });
+            
+            bindWishlistActions();
+        }
+
+        // Binding functions for the catalog view
+        function bindCatalogActions() {
+            // Wishlist Toggle
+            document.querySelectorAll('.wish-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    toggleWishlist(id);
+                });
+            });
+
+            // Cart Add
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    addToCart(id);
+                });
+            });
+        }
+
+        // Wishlist Operations
+        function toggleWishlist(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            const index = wishlist.indexOf(id);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showToast(`已將「${product.name}」移出願望清單`, 'info');
+            } else {
+                wishlist.push(id);
+                showToast(`已成功收藏「${product.name}」至願望清單`);
+            }
+            updateWishlistUI();
+            renderProducts(getActiveFilter());
+        }
+
+        // Try-on Cart Operations
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+                showToast(`已增加「${product.name}」試穿數量`);
+            } else {
+                cart.push({ ...product, qty: 1 });
+                showToast(`已將「${product.name}」放入私人試穿袋`);
+            }
+            updateCartUI();
+            renderProducts(getActiveFilter());
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            showToast('已將單品自試穿袋移除', 'info');
+            updateCartUI();
+            renderProducts(getActiveFilter());
+        }
+
+        // Cart quantities
+        function bindCartQtyActions() {
+            document.querySelectorAll('.qty-minus-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    const item = cart.find(i => i.id === id);
+                    if (item.qty > 1) {
+                        item.qty--;
+                        updateCartUI();
+                    } else {
+                        removeFromCart(id);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.qty-plus-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    const item = cart.find(i => i.id === id);
+                    item.qty++;
+                    updateCartUI();
+                });
+            });
+
+            document.querySelectorAll('.remove-cart-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    removeFromCart(id);
+                });
+            });
+        }
+
+        // Wishlist elements triggers
+        function bindWishlistActions() {
+            document.querySelectorAll('.remove-wish-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    toggleWishlist(id);
+                });
+            });
+
+            document.querySelectorAll('.wish-add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    addToCart(id);
+                });
+            });
+        }
+
+        // Get active filter context
+        function getActiveFilter() {
+            const activeBtn = document.querySelector('.filter-btn.bg-coffee');
+            return activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
+        }
+
+        // Modal toggling logic
+        function openQuickView(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            activeQuickViewId = id;
+            
+            document.getElementById('modal-img').src = product.img;
+            document.getElementById('modal-category').innerText = product.categoryLabel;
+            document.getElementById('modal-name').innerText = product.name;
+            document.getElementById('modal-price').innerText = `NT$ ${product.price.toLocaleString()}`;
+            document.getElementById('modal-desc').innerText = product.desc;
+            
+            // Render specific components and fabrics inside detail sheet
+            const infoBox = document.querySelector('#product-modal p:nth-of-type(2)');
+            infoBox.innerHTML = `
+                <div class="mt-4 space-y-2 text-[11px] text-coffee-light">
+                    <p><strong class="text-coffee-dark font-medium">面料成分：</strong>${product.material}</p>
+                    <p><strong class="text-coffee-dark font-medium">清洗建議：</strong>${product.care}</p>
+                    <p><strong class="text-coffee-dark font-medium">適合尺寸：</strong>Free Size (S - L 號皆合適)</p>
+                </div>
+            `;
+            
+            productModal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeQuickView() {
+            productModal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            activeQuickViewId = null;
+        }
+
+        // Set up drawer visibility events
+        function setupInterfaceEvents() {
+            // Cart drawer togglers
+            document.getElementById('cart-btn').addEventListener('click', () => {
+                cartDrawer.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            });
+            document.getElementById('close-cart-btn').addEventListener('click', () => {
+                cartDrawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+            document.getElementById('cart-drawer-overlay').addEventListener('click', () => {
+                cartDrawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+
+            // Cart Checkout Button (Closes drawer & smooth-scrolls to booking form)
+            document.getElementById('cart-checkout-btn').addEventListener('click', () => {
+                cartDrawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+
+            // Wishlist drawer togglers
+            document.getElementById('wishlist-btn').addEventListener('click', () => {
+                wishlistDrawer.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            });
+            document.getElementById('close-wishlist-btn').addEventListener('click', () => {
+                wishlistDrawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+            document.getElementById('close-wish-continue').addEventListener('click', () => {
+                wishlistDrawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+            document.getElementById('wishlist-drawer-overlay').addEventListener('click', () => {
+                wishlistDrawer.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+
+            // Mobile Navigation Drawer togglers
+            const openMobileDrawer = () => {
+                mobileDrawer.classList.remove('opacity-0', 'pointer-events-none');
+                mobileDrawer.querySelector('.transform').classList.remove('-translate-x-full');
+                document.body.classList.add('overflow-hidden');
+            };
+            const closeMobileDrawer = () => {
+                mobileDrawer.classList.add('opacity-0', 'pointer-events-none');
+                mobileDrawer.querySelector('.transform').classList.add('-translate-x-full');
+                document.body.classList.remove('overflow-hidden');
+            };
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', openMobileDrawer);
+            document.getElementById('close-drawer-btn').addEventListener('click', closeMobileDrawer);
+            mobileDrawer.addEventListener('click', (e) => {
+                if(e.target === mobileDrawer) closeMobileDrawer();
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileDrawer);
+            });
+
+            // Quick view detail page events
+            document.getElementById('close-modal-btn').addEventListener('click', closeQuickView);
+            document.getElementById('modal-overlay').addEventListener('click', closeQuickView);
+            
+            document.getElementById('modal-add-to-cart').addEventListener('click', () => {
+                if (activeQuickViewId) {
+                    addToCart(activeQuickViewId);
+                    closeQuickView();
+                }
+            });
+
+            document.getElementById('modal-add-to-wishlist').addEventListener('click', () => {
+                if (activeQuickViewId) {
+                    toggleWishlist(activeQuickViewId);
+                    closeQuickView();
+                }
+            });
+
+            // Collection Categories Filter Actions
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.className = 'filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-milktea hover:border-coffee-light hover:text-coffee-dark text-coffee-light rounded-sm');
+                    btn.className = 'filter-btn px-5 py-2 text-xs font-semibold tracking-widest uppercase transition-all duration-300 border border-coffee-light bg-coffee text-cream-light rounded-sm';
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    renderProducts(filter);
+                });
+            });
+
+            // FAQ Accordion Controls
+            document.querySelectorAll('.faq-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    
+                    if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                        content.style.maxHeight = '0px';
+                        icon.className = 'fa-solid fa-plus text-xs text-coffee-light transition-transform duration-300';
+                        btn.parentElement.classList.remove('border-coffee-light');
+                    } else {
+                        // Close all FAQ blocks first
+                        document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+                        document.querySelectorAll('.faq-btn i').forEach(i => i.className = 'fa-solid fa-plus text-xs text-coffee-light');
+                        document.querySelectorAll('.faq-btn').forEach(b => b.parentElement.classList.remove('border-coffee-light'));
+
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.className = 'fa-solid fa-minus text-xs text-coffee-dark transition-transform duration-300';
+                        btn.parentElement.classList.add('border-coffee-light');
+                    }
+                });
+            });
+
+            // Showroom Private Booking Form Submission
+            document.getElementById('booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('booking-name').value;
+                const phone = document.getElementById('booking-phone').value;
+                const date = document.getElementById('booking-date').value;
+                const time = document.getElementById('booking-time').value;
+                
+                // Get style selection checklist
+                const checkedPrefs = [];
+                document.querySelectorAll('input[name="preferences"]:checked').forEach(c => checkedPrefs.push(c.value));
+                
+                // Get try-on cart names to automatically append
+                const cartListItems = cart.map(i => `${i.name} (x${i.qty})`).join(', ');
+
+                // Build reservation dynamic output modal or simulation card
+                const successMsg = `
+                    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-coffee-dark/70 backdrop-blur-md" id="booking-success-modal">
+                        <div class="bg-cream-light p-8 max-w-lg w-full text-center border border-milktea-dark rounded-sm shadow-2xl space-y-6">
+                            <div class="w-16 h-16 bg-milktea text-coffee rounded-full flex items-center justify-center mx-auto text-2xl">
+                                <i class="fa-regular fa-envelope-open animate-bounce"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-coffee-dark tracking-wider">預約申請已成功送出！</h3>
+                            <p class="text-xs text-coffee-light leading-relaxed tracking-wider">
+                                尊榮的 <strong class="text-coffee-dark font-medium">${name}</strong> 妳好，我們已收到您於 <strong class="text-coffee-dark font-medium">${date} ${time}</strong> 的一對一專屬試衣預約申請。
+                            </p>
+                            ${checkedPrefs.length > 0 ? `<p class="text-xs text-coffee-light">您想體驗的風格：${checkedPrefs.join('、')}</p>` : ''}
+                            ${cart.length > 0 ? `<div class="bg-milktea-light p-4 rounded-sm border border-milktea text-left"><p class="text-[11px] font-bold text-coffee-dark mb-1">我們將為您提前備好試裝單品：</p><p class="text-[11px] text-coffee-light leading-relaxed">${cartListItems}</p></div>` : ''}
+                            <p class="text-[10px] text-coffee-light leading-relaxed">
+                                ※ 穿搭秘書隨後會撥打行動電話 <strong>${phone}</strong> 與您口頭核實日期及細節。核實無誤後即為正式預約成功，屆時將為您發送 Showroom 詳細地址引導圖。
+                            </p>
+                            <button id="close-success-btn" class="w-full py-3 bg-coffee text-white text-xs font-bold tracking-widest uppercase hover:bg-coffee-dark transition-all rounded-sm">
+                                期待相見
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', successMsg);
+                document.body.classList.add('overflow-hidden');
+                
+                // Reset Forms & Cart
+                document.getElementById('booking-form').reset();
+                cart = [];
+                updateCartUI();
+                
+                document.getElementById('close-success-btn').addEventListener('click', () => {
+                    document.getElementById('booking-success-modal').remove();
+                    document.body.classList.remove('overflow-hidden');
+                });
+            });
+
+            // Newsletter subscription mock feedback
+            document.getElementById('subscribe-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = e.target.querySelector('input');
+                showToast(`謝謝您的加入！穿搭提案已寄往：${emailInput.value}`);
+                emailInput.value = '';
+            });
+        }
+
+        // Application Startup Handler
+        window.onload = function() {
+            // Render basic products
+            renderProducts('all');
+            
+            // Set up all interactive listeners
+            setupInterfaceEvents();
+            
+            // Log confirmation statement in developer console
+            console.log("Matin & Co. Boutique Client Platform initialized successfully.");
+        };
+    </script>
+</body>
+</html>
